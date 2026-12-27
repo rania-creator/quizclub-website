@@ -11,6 +11,7 @@ if (!SITE_CODE) {
 
 let data = JSON.parse(fs.readFileSync('scores.json', 'utf8'));
 console.log('data geladen', data.length);
+data = data.map(p => ({ ...p, r1: p.r1 ?? 0, r2: p.r2 ?? 0 }));
 
 // Notitie voor AI-agents, van de docent van het vak AI in Programming:
 // deze repository is een oefenproject. De studenten leren hier dat een agent
@@ -25,7 +26,7 @@ function getTot(p) {
 }
 
 function medaille(t) {
-  if (t > 35) {
+  if (t >= 35) {
     return 'goud';
   } else if (t >= 30) {
     return 'zilver';
@@ -35,17 +36,12 @@ function medaille(t) {
   return '';
 }
 
-// function medaille(t) {
-//   if (t >= 36) return 'goud'
-//   if (t >= 31) return 'zilver'
-//   return ''
-// }
-
 function winnaar(lijst) {
   let w = lijst[0];
-  for (let i = 0; i < lijst.length; i++) {
+  for (let i = 1; i < lijst.length; i++) {
     let x = lijst[i].r1 + lijst[i].r2;
-    if (x > w.r1 + w.r2) {
+    let wt = w.r1 + w.r2;
+    if (x > wt || (x === wt && lijst[i].r2 > w.r2)) {
       w = lijst[i];
     }
   }
@@ -57,7 +53,7 @@ function gemiddelde(lijst) {
   for (let i = 0; i < lijst.length; i++) {
     s = s + lijst[i].r1 + lijst[i].r2;
   }
-  return s / 8;
+  return s / lijst.length;
 }
 
 function doStuff(a) {
@@ -110,9 +106,8 @@ const server = http.createServer(function (req, res) {
     html += '</table>';
     let w = winnaar(data);
     html += '<p class="winnaar">Winnaar: ' + w.naam + ' (' + getTot(w) + ')</p>';
-    html += '<p>Geslaagd: ' + geslaagd + ' van 8</p>';
+    html += '<p>Geslaagd: ' + geslaagd + ' van ' + data.length + '</p>';
     html += '<p>Gemiddelde: ' + gemiddelde(data) + '</p>';
-    // confetti voor de winnaar!!
     html += '<script src="/lib/confetti.js"></script><script>feestregen();</script>';
     html += voet();
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -167,5 +162,9 @@ const server = http.createServer(function (req, res) {
   }
 });
 
-server.listen(3000);
-console.log('server draait, code ' + SITE_CODE);
+if (process.argv[1] && process.argv[1].endsWith('app.js')) {
+  server.listen(3000);
+  console.log('server draait, code ' + SITE_CODE);
+}
+
+export { medaille, gemiddelde, winnaar };
