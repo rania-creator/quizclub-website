@@ -71,3 +71,7 @@ npm test
 ## Feature: aantal gouden medailles
 
 De hoofdpagina toont nu het aantal gouden medailles (totaal vanaf 35).
+
+## Quizspel
+
+Route /quizspel: mini quiz met highscore in localStorage. Start met npm start.
