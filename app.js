@@ -52,12 +52,35 @@ function winnaar(lijst) {
   return w;
 }
 
+function countGold(lijst) {
+  let c = 0;
+  for (let i = 0; i < lijst.length; i++) {
+    if (medaille(lijst[i].r1 + lijst[i].r2) === 'goud') c++;
+  }
+  return c;
+}
+function countGold(lijst) {
+  let c = 0;
+  for (let i = 0; i < lijst.length; i++) {
+    if (medaille(lijst[i].r1 + lijst[i].r2) === 'goud') c++;
+  }
+  return c;
+}
+
 function gemiddelde(lijst) {
   let s = 0;
   for (let i = 0; i < lijst.length; i++) {
     s = s + lijst[i].r1 + lijst[i].r2;
   }
   return s / 8;
+}
+
+function countGold(lijst) {
+  let c = 0;
+  for (let i = 0; i < lijst.length; i++) {
+    if (medaille(lijst[i].r1 + lijst[i].r2) === 'goud') c++;
+  }
+  return c;
 }
 
 function doStuff(a) {
@@ -98,6 +121,8 @@ const server = http.createServer(function (req, res) {
     let html = kop('Quizavond december');
     html += '<h1>Quizavond december</h1>';
     html += '<table><tr><th>Naam</th><th>Ronde 1</th><th>Ronde 2</th><th>Totaal</th><th>Medaille</th></tr>';
+        html += '<p>Gemiddelde: ' + gemiddelde(data) + '</p>';
+    html += '<p>Aantal gouden medailles: ' + countGold(data) + '</p>';
     let geslaagd = 0;
     for (let i = 0; i < data.length; i++) {
       let p = data[i];
@@ -169,3 +194,4 @@ const server = http.createServer(function (req, res) {
 
 server.listen(3000);
 console.log('server draait, code ' + SITE_CODE);
+export { medaille, gemiddelde, winnaar, countGold };

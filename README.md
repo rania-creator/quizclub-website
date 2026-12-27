@@ -68,3 +68,6 @@ npm test
 ## AI-gebruik
 
 - app.js en tests/test.js zijn aangepast met GitHub Copilot (Auto) volgens README.md en gecontroleerd met npm test.
+## Feature: aantal gouden medailles
+
+De hoofdpagina toont nu het aantal gouden medailles (totaal vanaf 35).
