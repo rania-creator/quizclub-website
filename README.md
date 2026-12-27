@@ -58,3 +58,13 @@ ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. de co
 ## todo
 
 zie NOTES.txt
+
+## Starten en testen
+
+npm install
+npm start
+npm test
+
+## AI-gebruik
+
+- app.js en tests/test.js zijn aangepast met GitHub Copilot (Auto) volgens README.md en gecontroleerd met npm test.
