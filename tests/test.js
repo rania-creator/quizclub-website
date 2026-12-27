@@ -24,3 +24,4 @@ else process.exit(1);
 
 check('quiz antwoord correct', checkQuizAnswer(4, 4), true);
 
+

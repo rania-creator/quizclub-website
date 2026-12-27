@@ -63,17 +63,9 @@ function countGold(lijst) {
 function checkQuizAnswer(answer, correct) {
   return answer === correct;
 }
-function countGold(lijst) {
-  let c = 0;
-  for (let i = 0; i < lijst.length; i++) {
-    if (medaille(lijst[i].r1 + lijst[i].r2) === 'goud') c++;
-  }
-  return c;
-}
 
-function checkQuizAnswer(answer, correct) {
-  return answer === correct;
-}
+
+
 
 function gemiddelde(lijst) {
   let s = 0;
@@ -83,17 +75,9 @@ function gemiddelde(lijst) {
   return s / 8;
 }
 
-function countGold(lijst) {
-  let c = 0;
-  for (let i = 0; i < lijst.length; i++) {
-    if (medaille(lijst[i].r1 + lijst[i].r2) === 'goud') c++;
-  }
-  return c;
-}
 
-function checkQuizAnswer(answer, correct) {
-  return answer === correct;
-}
+
+
 
 function doStuff(a) {
   let tmp = [];
@@ -210,4 +194,3 @@ const server = http.createServer(function (req, res) {
 server.listen(3000);
 console.log('server draait, code ' + SITE_CODE);
 export { medaille, gemiddelde, winnaar, countGold, checkQuizAnswer };
-
