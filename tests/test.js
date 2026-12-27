@@ -1,6 +1,6 @@
 ﻿import assert from 'node:assert';
 process.env.SITE_CODE = 'test';
-const { medaille, gemiddelde, countGold } = await import('../app.js');
+const { medaille, gemiddelde, countGold, checkQuizAnswer } = await import('../app.js');
 
 let failed = 0;
 function check(name, actual, expected) {
@@ -21,3 +21,8 @@ check('countGold telt goud', countGold([
 
 if (failed === 0) console.log('Alle tests zijn geslaagd.');
 else process.exit(1);
+
+check('quiz antwoord correct', checkQuizAnswer(4, 4), true);
+
+
+

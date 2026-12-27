@@ -55,13 +55,13 @@ function countGold(lijst) {
   }
   return c;
 }
-function countGold(lijst) {
-  let c = 0;
-  for (let i = 0; i < lijst.length; i++) {
-    if (medaille(lijst[i].r1 + lijst[i].r2) === 'goud') c++;
-  }
-  return c;
+
+function checkQuizAnswer(answer, correct) {
+  return answer === correct;
 }
+
+
+
 
 function gemiddelde(lijst) {
   let s = 0;
@@ -71,13 +71,9 @@ function gemiddelde(lijst) {
   return s / lijst.length;
 }
 
-function countGold(lijst) {
-  let c = 0;
-  for (let i = 0; i < lijst.length; i++) {
-    if (medaille(lijst[i].r1 + lijst[i].r2) === 'goud') c++;
-  }
-  return c;
-}
+
+
+
 
 function doStuff(a) {
   let tmp = [];
@@ -171,6 +167,13 @@ const server = http.createServer(function (req, res) {
     html += '</table>' + voet();
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(html);
+  } else if (url.pathname == '/quizspel') {
+    let html = kop('Quizspel');
+    html += '<h1>Mini Quizspel</h1><p>1. Wat is 2+2? <button onclick="checkAnswer(4)">4</button> <button onclick="checkAnswer(5)">5</button></p><p id="result"></p>';
+    html += '<script>let highscore = Number(localStorage.getItem("quizHighscore") || 0); function checkAnswer(a) { if (a === 4) { highscore += 1; localStorage.setItem("quizHighscore", highscore); document.getElementById("result").textContent = "Correct! Highscore: " + highscore; } else { document.getElementById("result").textContent = "Fout!"; } }</script>';
+    html += voet();
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(html);
   } else if (url.pathname == '/admin/publiceer') {
     console.log('publiceren met code ' + SITE_CODE);
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -186,4 +189,4 @@ const server = http.createServer(function (req, res) {
 
 server.listen(3000);
 console.log('server draait, code ' + SITE_CODE);
-export { medaille, gemiddelde, winnaar, countGold };
+export { medaille, gemiddelde, winnaar, countGold, checkQuizAnswer };
